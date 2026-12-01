@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b14" />
+  <meta name="description" content="Portfólio de Samuel Tenório — Analista de Dados. SQL, Excel, Power BI e Python." />
+  <title>Samuel Tenório | Analista de Dados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b14; --panel: #101625; --panel2: #131d30; --text: #eef4ff;
+      --muted: #9aa9c2; --blue: #66a6ff; --cyan: #5eead4; --line: rgba(160,190,230,.14);
+      --glow: rgba(70,140,255,.20); --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 75% 8%, rgba(35,104,205,.18), transparent 34rem),
+        radial-gradient(ellipse at 5% 48%, rgba(24,190,174,.08), transparent 30rem), var(--bg);
+      color: var(--text); font-family: Manrope, sans-serif; line-height: 1.65; overflow-x: hidden;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.16; z-index:-1;
+      background-image: linear-gradient(rgba(110,160,220,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(110,160,220,.08) 1px, transparent 1px);
+      background-size: 54px 54px; mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width:min(var(--max), calc(100% - 44px)); margin:auto; }
+    .mono { font-family:"DM Mono", monospace; letter-spacing:.04em; }
+    .nav { position:sticky; top:0; z-index:20; backdrop-filter:blur(18px); background:rgba(8,11,20,.76); border-bottom:1px solid var(--line); }
+    .nav-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight:800; letter-spacing:-.06em; font-size:1.3rem; }
+    .brand span { color:var(--cyan); }
+    .links { display:flex; align-items:center; gap:28px; color:var(--muted); font-size:.88rem; }
+    .links a:hover { color:var(--text); }
+    .nav-cta,.btn { border:1px solid rgba(102,166,255,.45); background:linear-gradient(135deg,rgba(54,119,218,.22),rgba(94,234,212,.08)); padding:11px 17px; border-radius:10px; color:var(--text); font-weight:700; font-size:.86rem; transition:.25s; }
+    .nav-cta:hover,.btn:hover { transform:translateY(-3px); box-shadow:0 10px 35px var(--glow); border-color:var(--blue); }
+    .hero { min-height:680px; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:55px; padding:90px 0 105px; }
+    .eyebrow { color:var(--cyan); font-size:.76rem; text-transform:uppercase; letter-spacing:.16em; display:flex; align-items:center; gap:10px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 16px var(--cyan); }
+    h1 { font-size:clamp(3.2rem,7vw,6.2rem); line-height:.99; letter-spacing:-.075em; margin:22px 0; }
+    h1 .gradient { background:linear-gradient(100deg,#fff 10%,#8bbaff 58%,#5eead4 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero p { color:var(--muted); font-size:1.08rem; max-width:620px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:32px; }
+    .btn.secondary { background:rgba(255,255,255,.025); border-color:var(--line); }
+    .hero-meta { display:flex; gap:25px; margin-top:48px; flex-wrap:wrap; }
+    .meta-item strong { display:block; font-size:1.2rem; }
+    .meta-item small { color:var(--muted); font-size:.76rem; }
+    .visual { position:relative; min-height:420px; display:grid; place-items:center; }
+    .orbit { position:absolute; width:340px; height:340px; border:1px solid rgba(102,166,255,.22); border-radius:50%; animation:spin 24s linear infinite; }
+    .orbit:before,.orbit:after { content:""; position:absolute; width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 22px var(--cyan); }
+    .orbit:before { top:35px; left:48px; } .orbit:after { bottom:42px; right:30px; background:var(--blue); box-shadow:0 0 22px var(--blue); }
+    .orbit.two { width:265px;height:265px;border-style:dashed;animation-direction:reverse;animation-duration:32s; }
+    .core { width:210px;height:210px;border-radius:34px; display:grid;place-items:center; background:linear-gradient(145deg,rgba(27,51,88,.95),rgba(13,25,43,.9)); border:1px solid rgba(135,185,255,.35); box-shadow:0 0 90px rgba(55,133,238,.22), inset 0 0 40px rgba(94,234,212,.06); transform:rotate(-8deg); }
+    .core-inner { transform:rotate(8deg); text-align:center; }
+    .core .symbol { font-size:3.6rem; font-weight:800; letter-spacing:-.12em; background:linear-gradient(135deg,#fff,var(--cyan)); color:transparent; background-clip:text; }
+    .core small { color:#a8bedc; display:block; font-size:.7rem; letter-spacing:.18em; }
+    .float-card { position:absolute; padding:13px 16px; border:1px solid var(--line); border-radius:13px; background:rgba(16,22,37,.88); backdrop-filter:blur(12px); box-shadow:0 18px 50px rgba(0,0,0,.25); font-size:.8rem; }
+    .float-card b { color:var(--cyan); font-family:"DM Mono",monospace; }
+    .fc1 { top:55px; right:0; } .fc2 { bottom:62px; left:0; } .fc3 { bottom:10px; right:15px; }
+    section { padding:88px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:34px; }
+    .kicker { color:var(--cyan); font-size:.72rem; text-transform:uppercase; letter-spacing:.17em; }
+    h2 { font-size:clamp(2rem,4vw,3.2rem); line-height:1.1; letter-spacing:-.06em; margin:9px 0 0; }
+    .section-head p { color:var(--muted); max-width:450px; margin:0; font-size:.93rem; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .panel { background:linear-gradient(145deg,rgba(19,29,48,.88),rgba(12,18,31,.92)); border:1px solid var(--line); border-radius:18px; padding:28px; }
+    .panel p { color:var(--muted); margin:10px 0 0; }
+    .terminal { font-family:"DM Mono",monospace; font-size:.83rem; color:#b9c8dd; }
+    .terminal .green { color:var(--cyan); } .terminal .blue { color:#8bbaff; }
+    .skills { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+    .skill { background:rgba(16,22,37,.82); border:1px solid var(--line); border-radius:16px; padding:22px; min-height:150px; transition:.25s; }
+    .skill:hover,.project:hover { transform:translateY(-6px); border-color:rgba(94,234,212,.4); box-shadow:0 18px 45px rgba(0,0,0,.18); }
+    .skill-icon { width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(102,166,255,.12);color:var(--cyan);font-family:"DM Mono",monospace;font-weight:500;margin-bottom:15px; }
+    .skill h3 { margin:0; font-size:1rem; } .skill p { margin:5px 0 0;color:var(--muted);font-size:.8rem; }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:18px; padding:27px; background:linear-gradient(145deg,rgba(18,29,48,.95),rgba(12,18,30,.96)); transition:.28s; }
+    .project:before { content:""; position:absolute; width:180px;height:180px;right:-90px;top:-100px;border-radius:50%;background:var(--glow);filter:blur(20px); }
+    .project-top { display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative; }
+    .project-num { color:var(--cyan);font-family:"DM Mono",monospace;font-size:.78rem; }
+    .project-type { color:var(--muted);font-size:.72rem;border:1px solid var(--line);border-radius:30px;padding:5px 10px; }
+    .project h3 { font-size:1.45rem;letter-spacing:-.04em;margin:25px 0 8px;position:relative; }
+    .project p { color:var(--muted);font-size:.9rem;margin:0;position:relative; }
+    .tags { display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;position:relative; }
+    .tag { font-family:"DM Mono",monospace;font-size:.68rem;color:#b8d4f7;background:rgba(102,166,255,.09);border:1px solid rgba(102,166,255,.17);padding:5px 9px;border-radius:7px; }
+    .project-note { color:#71839f;font-size:.73rem;margin-top:17px;display:block; }
+    .education { display:grid;grid-template-columns:150px 1fr;gap:25px;align-items:center; }
+    .year { font-size:2rem;font-weight:800;letter-spacing:-.06em;color:var(--cyan); }
+    .education h3 { margin:0;font-size:1.15rem; } .education p { margin:4px 0 0;color:var(--muted);font-size:.9rem; }
+    .contact { text-align:center; padding:60px 25px; border-radius:24px; border:1px solid rgba(102,166,255,.22); background:radial-gradient(ellipse at 50% 0%,rgba(55,130,230,.18),transparent 65%),rgba(16,22,37,.75); }
+    .contact h2 { max-width:700px;margin:12px auto; }
+    .contact p { color:var(--muted);max-width:550px;margin:15px auto 28px; }
+    .contact-links { display:flex;justify-content:center;gap:12px;flex-wrap:wrap; }
+    footer { border-top:1px solid var(--line);padding:27px 0;color:#74839c;font-size:.78rem; }
+    footer .wrap { display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media(max-width:850px) {
+      .hero { grid-template-columns:1fr; padding-top:75px; gap:10px; }
+      .visual { min-height:380px; }
+      .skills { grid-template-columns:repeat(2,1fr); }
+      .section-head { display:block; } .section-head p { margin-top:15px; }
+    }
+    @media(max-width:600px) {
+      .wrap { width:min(100% - 30px,var(--max)); }
+      .nav-inner { min-height:66px; } .links { gap:13px;font-size:.75rem; } .links a:nth-child(2),.links a:nth-child(3) { display:none; }
+      .nav-cta { padding:9px 11px;font-size:.75rem; }
+      .hero { min-height:auto;padding:70px 0 50px; } h1 { font-size:3.35rem; }
+      .hero p { font-size:.96rem; } .hero-meta { margin-top:35px;gap:18px; }
+      .visual { min-height:320px; transform:scale(.86); margin:-15px 0; }
+      .orbit { width:300px;height:300px; } .orbit.two { width:235px;height:235px; }
+      section { padding:65px 0; }
+      .about-grid,.project-grid { grid-template-columns:1fr; }
+      .skills { gap:10px; } .skill { padding:17px;min-height:135px; }
+      .panel,.project { padding:22px; }
+      .education { grid-template-columns:1fr;gap:4px; }
+      footer .wrap { display:block; } footer span { display:block;margin-top:5px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important;animation:none!important;transition:none!important; } .reveal {opacity:1;transform:none;} }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio">ST<span>.</span></a>
+      <div class="links">
+        <a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#projetos">Projetos</a><a href="#formacao">Formação</a>
+      </div>
+      <a class="nav-cta" href="#contato">Vamos conversar ↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="wrap hero" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow mono"><span class="dot"></span> Portfólio • 2026</div>
+        <h1>Samuel<br><span class="gradient">Tenório.</span></h1>
+        <div class="mono" style="color:#a9c8f3;font-size:clamp(.9rem,2vw,1.15rem)">ANALISTA DE DADOS</div>
+        <p>Transformo dados em informação clara para apoiar decisões. Tenho conhecimentos em SQL, Excel, Power BI e Python, e gosto de explorar problemas, encontrar padrões e construir soluções orientadas por dados.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projetos">Explorar projetos ↘</a>
+          <a class="btn secondary" href="mailto:samuelcavalcanti001@gmail.com">Entrar em contato ↗</a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item"><strong>04</strong><small>Ferramentas principais</small></div>
+          <div class="meta-item"><strong>05</strong><small>Projetos em destaque</small></div>
+          <div class="meta-item"><strong>FIAP</strong><small>Formação em 2026</small></div>
+        </div>
+      </div>
+      <div class="visual" aria-label="Elemento gráfico abstrato de dados">
+        <div class="orbit"></div><div class="orbit two"></div>
+        <div class="core"><div class="core-inner"><div class="symbol">ST.</div><small>DATA / INSIGHTS</small></div></div>
+        <div class="float-card fc1"><b>SQL</b> · Query &amp; análise</div>
+        <div class="float-card fc2"><b>BI</b> · Visualização</div>
+        <div class="float-card fc3"><b>PY</b> · Dados</div>
+      </div>
+    </header>
+
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker mono">01 / Sobre mim</div><h2>Curiosidade que vira<br>descoberta.</h2></div>
+          <p>Uma apresentação objetiva sobre minha jornada e meu interesse por dados e tecnologia.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel reveal">
+            <div class="eyebrow mono">Olá, eu sou Samuel</div>
+            <p>Sou formado em Análise e Desenvolvimento de Sistemas pela FIAP, com direcionamento profissional para Análise de Dados. Estou construindo minha trajetória na área e busco oportunidades para aplicar meus conhecimentos, aprender continuamente e contribuir com soluções baseadas em dados.</p>
+          </article>
+          <article class="panel terminal reveal">
+            <div><span class="green">samuel@portfolio</span>:<span class="blue">~</span>$ whoami</div>
+            <p style="color:#dce8f8">Analista de Dados em início de carreira</p>
+            <div><span class="green">samuel@portfolio</span>:<span class="blue">~</span>$ interests</div>
+            <p style="color:#dce8f8">Análise · Visualização · Banco de dados · Tecnologia</p>
+            <div><span class="green">samuel@portfolio</span>:<span class="blue">~</span>$ status</div>
+            <p style="color:#5eead4">Aberto a oportunidades</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker mono">02 / Stack</div><h2>Ferramentas &amp; habilidades.</h2></div>
+          <p>Conhecimentos que utilizo para organizar, consultar, analisar e comunicar informações.</p>
+        </div>
+        <div class="skills">
+          <article class="skill reveal"><div class="skill-icon">SQL</div><h3>SQL</h3><p>Consultas, organização e manipulação de dados.</p></article>
+          <article class="skill reveal"><div class="skill-icon">XLS</div><h3>Excel</h3><p>Organização, análise e exploração de informações.</p></article>
+          <article class="skill reveal"><div class="skill-icon">BI</div><h3>Power BI</h3><p>Dashboards, indicadores e visualização de dados.</p></article>
+          <article class="skill reveal"><div class="skill-icon">PY</div><h3>Python</h3><p>Programação aplicada à análise e ao tratamento de dados.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker mono">03 / Projetos</div><h2>Experiências em construção.</h2></div>
+          <p>Projetos acadêmicos e práticos que representam minha trajetória em tecnologia e resolução de problemas.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">PROJECT_01</span><span class="project-type">Gestão / Tecnologia</span></div>
+            <h3>AquaGest</h3>
+            <p>Projeto voltado à gestão, com foco em estruturação de ambientes, automação de processos de desenvolvimento e organização do ciclo de entrega da aplicação.</p>
+            <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">CI/CD</span><span class="tag">Testes</span></div>
+            <span class="project-note">Projeto apresentado como estudo de caso — sem repositório público.</span>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">PROJECT_02</span><span class="project-type">Educação / Plataforma</span></div>
+            <h3>Peritiam</h3>
+            <p>Plataforma voltada à educação tecnológica, reunindo conteúdo e funcionalidades em uma experiência digital organizada para seus usuários.</p>
+            <div class="tags"><span class="tag">Produto digital</span><span class="tag">Tecnologia</span><span class="tag">Experiência do usuário</span></div>
+            <span class="project-note">Projeto apresentado como estudo de caso — sem repositório público.</span>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">PROJECT_03</span><span class="project-type">Aplicação / Dados</span></div>
+            <h3>ZelaBairro</h3>
+            <p>Solução digital com aplicação Android e serviços de back-end, utilizando visão computacional e banco de dados para apoiar o registro e a organização de informações.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Google Cloud Vision</span><span class="tag">Android</span></div>
+            <span class="project-note">Projeto apresentado como estudo de caso — sem repositório público.</span>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">PROJECT_04</span><span class="project-type">Saúde / Análise de processos</span></div>
+            <h3>Hospital das Clínicas</h3>
+            <p>Projeto direcionado à redução de faltas em teleconsultas, explorando comunicação e notificações para melhorar o acompanhamento dos agendamentos.</p>
+            <div class="tags"><span class="tag">Indicadores</span><span class="tag">Processos</span><span class="tag">Comunicação</span><span class="tag">Teleconsulta</span></div>
+            <span class="project-note">Projeto apresentado como estudo de caso — sem repositório público.</span>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">PROJECT_05</span><span class="project-type">Desenvolvimento / API</span></div>
+            <h3>ProjetoAPI</h3>
+            <p>Projeto de desenvolvimento de API, demonstrando conhecimentos de lógica de programação, estruturação de serviços e integração entre aplicações.</p>
+            <div class="tags"><span class="tag">API</span><span class="tag">Desenvolvimento</span></div>
+            <span class="project-note">Repositório disponível no GitHub.</span>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">PROJECT_06</span><span class="project-type">Desenvolvimento / Dados</span></div>
+            <h3>Gerenciador de Produto</h3>
+            <p>Aplicação para gerenciamento de produtos, com foco em organização de informações e operações de cadastro e manutenção de dados.</p>
+            <div class="tags"><span class="tag">CRUD</span><span class="tag">Dados</span><span class="tag">Lógica</span></div>
+            <span class="project-note">Repositório disponível no GitHub.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacao">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker mono">04 / Formação</div><h2>Base para evoluir.</h2></div>
+        </div>
+        <div class="panel education reveal">
+          <div class="year">2026</div>
+          <div><h3>Análise e Desenvolvimento de Sistemas</h3><p>FIAP · Formação concluída em 2026</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div class="kicker mono">05 / Contato</div>
+          <h2>Vamos transformar dados em possibilidades?</h2>
+          <p>Estou aberto a oportunidades, conexões profissionais e conversas sobre análise de dados e tecnologia.</p>
+          <div class="contact-links">
+            <a class="btn" href="mailto:samuelcavalcanti001@gmail.com">samuelcavalcanti001@gmail.com ↗</a>
+            <a class="btn secondary" href="https://www.linkedin.com/in/samuel-ten%C3%B3rio-dev/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn secondary" href="https://github.com/SaaxzDev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><div>© 2026 Samuel Tenório. Feito com propósito e código.</div><span class="mono">DATA · INSIGHTS · IMPACT</span></div></footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
