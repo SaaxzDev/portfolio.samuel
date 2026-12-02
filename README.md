@@ -54,6 +54,7 @@ Aplicação para gerenciamento de produtos, com operações de cadastro e manute
 
 Conclusão: 2026.
 
+---
 
 ## Publicação
 
