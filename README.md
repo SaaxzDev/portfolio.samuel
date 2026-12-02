@@ -54,17 +54,6 @@ Aplicação para gerenciamento de produtos, com operações de cadastro e manute
 
 Conclusão: 2026.
 
-## Executar localmente
-
-Este é um site estático. Não é necessário instalar dependências.
-
-1. Clone ou baixe este repositório.
-2. Abra o arquivo `index.html` diretamente no navegador.
-
-```bash
-git clone https://github.com/SaaxzDev/portfolio.git
-cd portfolio
-```
 
 ## Publicação
 
